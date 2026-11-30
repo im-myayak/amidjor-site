@@ -12,12 +12,12 @@
         <meta property="og:title" content="Nous contacter — Coopérative AMIDJOR"/>
         <meta property="og:site_name" content="Coopérative AMIDJOR pour l&#39;autonomisation des femmes"/>
         <meta property="og:url" content="https://im-myayak.github.io/amidjor-site/nous-contacter"/>
-        <meta property="og:image" content="https://im-myayak.github.io/amidjor-site/web/image/website/1/logo?unique=16cb3c2"/>
+        <meta property="og:image" content="https://im-myayak.github.io/amidjor-site/web/image/website/1/logo?unique=8a40109"/>
         <meta property="og:description" content="Téléphone, WhatsApp, courriel et adresse de l&#39;atelier de la coopérative AMIDJOR à Sonfonia Gare I, Conakry."/>
             
         <meta name="twitter:card" content="summary_large_image"/>
         <meta name="twitter:title" content="Nous contacter — Coopérative AMIDJOR"/>
-        <meta name="twitter:image" content="https://im-myayak.github.io/amidjor-site/web/image/website/1/logo/300x300?unique=16cb3c2"/>
+        <meta name="twitter:image" content="https://im-myayak.github.io/amidjor-site/web/image/website/1/logo/300x300?unique=8a40109"/>
         <meta name="twitter:description" content="Téléphone, WhatsApp, courriel et adresse de l&#39;atelier de la coopérative AMIDJOR à Sonfonia Gare I, Conakry."/>
         
         <link rel="canonical" href="https://im-myayak.github.io/amidjor-site/nous-contacter"/>
@@ -26,7 +26,7 @@
         <title>Nous contacter — Coopérative AMIDJOR</title>
         <link type="image/x-icon" rel="shortcut icon" href="/amidjor-site/statique/web-image-website-1-favicon"/>
         <link rel="preload" href="/amidjor-site/statique/web-static-src-libs-fontawesome-fonts-fontawesome-webfont.woff2" as="font" crossorigin=""/>
-        <link type="text/css" rel="stylesheet" href="/amidjor-site/statique/web-assets-1-689b8a8-web.assets_frontend.min.css"/>
+        <link type="text/css" rel="stylesheet" href="/amidjor-site/statique/web-assets-1-479c786-web.assets_frontend.min.css"/>
         <script id="web.layout.odooscript" type="text/javascript">
             var odoo = {
                 csrf_token: "",
@@ -40,8 +40,8 @@
                 document.cookie = `tz=${userTZ}; path=/`;
             }
         </script>
-        <script type="text/javascript" defer="defer" src="/amidjor-site/statique/web-assets-1-f72ec00-web.assets_frontend_minimal.min.js" onerror="__odooAssetError=1"></script>
-        <script type="text/javascript" defer="defer" data-src="/amidjor-site/statique/web-assets-1-3f0ff39-web.assets_frontend_lazy.min.js" onerror="__odooAssetError=1"></script>
+        
+        
         
             <link rel="preconnect" href="https://fonts.googleapis.com"/>
             <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
@@ -300,6 +300,7 @@
                     </div>
                 </section>
 
+
                 <section class="amidjor-section-lin py-5">
                     <div class="container">
                         <figure class="amidjor-illustration amidjor-illustration-large amidjor-apparait">
@@ -415,5 +416,132 @@
                 </footer>
             </div>
         
-        </body>
+        <script>
+(function () {
+  "use strict";
+
+  /* Le menu telephone. Odoo emploie un « offcanvas » Bootstrap ; sans
+     son JavaScript, le bouton ne fait plus rien. On rejoue le strict
+     necessaire : la classe .show, dont le style est deja dans la
+     feuille, et un voile pour fermer en cliquant a cote. */
+  function menu() {
+    var ouvre = document.querySelector('[data-bs-toggle="offcanvas"]');
+    if (!ouvre) { return; }
+    var cible = document.querySelector(ouvre.getAttribute("data-bs-target"));
+    if (!cible) { return; }
+
+    var voile = null;
+
+    function fermer() {
+      cible.classList.remove("show");
+      document.body.style.overflow = "";
+      if (voile) { voile.remove(); voile = null; }
+    }
+
+    function ouvrir() {
+      cible.classList.add("show");
+      document.body.style.overflow = "hidden";
+      voile = document.createElement("div");
+      voile.className = "offcanvas-backdrop fade show";
+      /* Sous le panneau, explicitement. Bootstrap donne 1040 au voile
+         et 1045 au panneau, mais deux elements fixes a des z-index
+         proches laissent peu de marge : autant etre net. */
+      voile.style.zIndex = "1035";
+      voile.addEventListener("click", fermer);
+      document.body.appendChild(voile);
+    }
+
+    ouvre.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (cible.classList.contains("show")) { fermer(); } else { ouvrir(); }
+    });
+
+    cible.querySelectorAll('[data-bs-dismiss="offcanvas"], a[href]')
+      .forEach(function (el) { el.addEventListener("click", fermer); });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { fermer(); }
+    });
+  }
+
+  function demarrer() { menu(); }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", demarrer);
+  } else {
+    demarrer();
+  }
+})();
+
+/* =========================================================================
+   Les apparitions au defilement.
+
+   Vingt lignes plutot qu'une bibliotheque : la cooperative est a Conakry,
+   et chaque kilo-octet se paie en secondes d'attente.
+
+   Deux precautions qui comptent :
+
+   - La classe `amidjor-anime` est posee par CE script, et c'est la seule
+     chose qui autorise la feuille de style a masquer quoi que ce soit.
+     Script bloque, connexion coupee, navigateur ancien : rien ne
+     s'anime, et surtout rien ne reste invisible.
+
+   - L'animation est nommee, pas une transition (voir la feuille de
+     style). Chrome annule les transitions posees sur un element qui
+     vient d'entrer dans le document ; un rechargement a froid laissait
+     alors la moitie de la page blanche.
+   ========================================================================= */
+
+(function () {
+    "use strict";
+
+    function demarrer() {
+        // `.amidjor-parcours` aussi : la ligne qui relie les cinq
+        // etapes se trace a son entree, et elle ne porte pas
+        // `.amidjor-apparait` — son opacite ne doit pas tomber a zero.
+        var cibles = document.querySelectorAll(
+            ".amidjor-apparait, .amidjor-parcours");
+        if (!cibles.length) {
+            return;
+        }
+
+        // Sans IntersectionObserver, on montre tout tout de suite : mieux
+        // vaut une page sans animation qu'une page vide.
+        if (!("IntersectionObserver" in window)) {
+            return;
+        }
+
+        document.documentElement.classList.add("amidjor-anime");
+
+        var guetteur = new IntersectionObserver(function (entrees) {
+            entrees.forEach(function (entree) {
+                if (!entree.isIntersecting) {
+                    return;
+                }
+                entree.target.classList.add("amidjor-vu");
+                // Une fois pose, l'element n'est plus surveille : le
+                // contenu ne doit pas rejouer son apparition a chaque
+                // remontee de la page.
+                guetteur.unobserve(entree.target);
+            });
+        }, {
+            // Declenche un peu avant que l'element touche le bas de
+            // l'ecran : l'apparition se termine pendant qu'on arrive
+            // dessus, au lieu de commencer une fois qu'on le regarde.
+            rootMargin: "0px 0px -12% 0px",
+            threshold: 0.08,
+        });
+
+        cibles.forEach(function (cible) {
+            guetteur.observe(cible);
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", demarrer);
+    } else {
+        demarrer();
+    }
+})();
+</script></body>
 </html>
