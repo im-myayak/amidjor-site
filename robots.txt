@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://im-myayak.github.io/amidjor-site/sitemap.xml
